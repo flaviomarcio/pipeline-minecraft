@@ -8,15 +8,18 @@ fi
 echo "eula=true" > /data/eula.txt
 
 # server.properties e whitelist vem dos configs do Swarm (sobrescritos a cada start)
-cp /config/server.properties /data/server.properties
-cp /config/whitelist.json /data/whitelist.json
+# Configs do Swarm sao montados com modo 0444: cp preservaria o modo e o arquivo
+# ficaria somente leitura (falha no append da senha RCON e na gravacao do Paper)
+chmod 644 /data/server.properties /data/whitelist.json 2>/dev/null || true
+cp --no-preserve=mode /config/server.properties /data/server.properties
+cp --no-preserve=mode /config/whitelist.json /data/whitelist.json
 
-# Senha RCON vem do secret do Swarm (porta 25575 nao publicada)
-if [ ! -s /run/secrets/minecraft_rcon_password ]; then
-  echo "ERRO: secret minecraft_rcon_password ausente"
+# Senha RCON vem do environment do container (porta 25575 nao publicada)
+if [ -z "${RCON_PASSWORD:-}" ]; then
+  echo "ERRO: variavel RCON_PASSWORD ausente"
   exit 1
 fi
-echo "rcon.password=$(cat /run/secrets/minecraft_rcon_password)" >> /data/server.properties
+echo "rcon.password=${RCON_PASSWORD}" >> /data/server.properties
 
 # Plugins da imagem (remove versoes antigas do AuthMe)
 mkdir -p /data/plugins

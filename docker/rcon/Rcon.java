@@ -5,8 +5,6 @@ import java.net.Socket;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 /**
  * Cliente RCON minimo (protocolo Source RCON usado pelo Minecraft).
@@ -24,7 +22,11 @@ public class Rcon {
             System.err.println("Uso: rcon <comando>");
             System.exit(2);
         }
-        String password = Files.readString(Path.of("/run/secrets/minecraft_rcon_password")).trim();
+        String password = System.getenv("RCON_PASSWORD");
+        if (password == null || password.isBlank()) {
+            System.err.println("ERRO: variavel RCON_PASSWORD ausente");
+            System.exit(1);
+        }
 
         try (Socket socket = new Socket("127.0.0.1", 25575)) {
             socket.setSoTimeout(60_000);

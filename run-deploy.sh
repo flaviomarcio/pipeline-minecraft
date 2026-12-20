@@ -27,12 +27,6 @@ if [ "$(stat -c '%u' /data/minecraft/data)" != "1000" ] || [ "$(stat -c '%u' /da
   exit 1
 fi
 
-echo ">> Verificando secret minecraft_rcon_password..."
-if ! docker secret inspect minecraft_rcon_password > /dev/null 2>&1; then
-  head -c 32 /dev/urandom | base64 | tr -d '\n' | docker secret create minecraft_rcon_password - > /dev/null
-  echo "   secret criado (senha aleatoria, uso interno)"
-fi
-
 echo ">> Build da imagem minecraft-paper:1.21.11 (Dockerfile)..."
 docker build -t minecraft-paper:1.21.11 -f Dockerfile .
 

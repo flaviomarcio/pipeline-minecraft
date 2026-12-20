@@ -8,7 +8,9 @@ Imagem propria (`Dockerfile`): eclipse-temurin:21-jre + Paper oficial + AuthMe, 
 - Senha por jogador (plugin AuthMe):
   - 1a vez: `/register <senha> <senha>`
   - Depois: `/login <senha>`
-- RCON desativado: console via `docker attach`
+- RCON apenas interno (porta 25575 nao publicada, senha em `RCON_PASSWORD` no `docker-stack.yml`)
+  - Usado por `run-backup.sh` e `manage-players.sh`: `docker exec <container> rcon <comando>`
+- Console interativo via `docker attach`
 
 ## Deploy
 ```bash

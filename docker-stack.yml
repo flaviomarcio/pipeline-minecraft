@@ -12,6 +12,8 @@ services:
       EULA: "TRUE"
       MEMORY: "4G"
       TZ: "America/Sao_Paulo"
+      # Senha RCON (uso interno: porta 25575 nao publicada)
+      RCON_PASSWORD: "QdFxkzX9Tv8EokA0wbeIrYRu"
     volumes:
       # Pastas fixas no host (criadas pelo run-deploy.sh)
       - type: bind
@@ -22,8 +24,6 @@ services:
         target: /config/server.properties
       - source: minecraft_whitelist
         target: /config/whitelist.json
-    secrets:
-      - minecraft_rcon_password
     networks:
       - minecraft-net
     # Necessario para o console via docker attach
@@ -57,8 +57,3 @@ configs:
   minecraft_whitelist:
     name: minecraft_whitelist_${WHITELIST_HASH}
     file: ./config/whitelist.json
-
-secrets:
-  # Criado automaticamente pelo run-deploy.sh (senha aleatoria)
-  minecraft_rcon_password:
-    external: true
